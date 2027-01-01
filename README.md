@@ -14,18 +14,17 @@ Click the badge to open the game's charts page on [SteamDB](https://steamdb.info
 - [Millennium](https://github.com/SteamClientHomebrew/Millennium)
 
 ## Installation
-1. Download the prebuilt release from [Releases](https://github.com/swindlesmccoop/playercount-badge/releases); do not download the source code zip, download the actual release.
-2. Unzip the folder into `~/.local/share/millennium/plugins/` (make sure it doesn't become nested and look like `playercount-badge/playercount-badge/[repo]`)
-3. Restart Steam, enable the plugin, click Save, and restart Steam again.
+1. Build the plugin (below) to get `dist/playercount-badge.star`.
+2. Copy that file into Millennium's `plugins` folder.
+3. Restart Steam and enable the plugin.
 
-## Manual Installation/Building
-Requires docker for building.
+## Building
+Requires Node.js 22 or newer.
 ```bash
-git clone https://github.com/swindlesmccoop/playercount-badge
-cd playercount-badge
-./scripts/build.sh
-ln -s $PWD $HOME/.local/share/millennium/plugins/
+npm ci
+npm run build
 ```
+Or with Docker: `./scripts/build.sh`.
 
 ## Notes
 Most of this plugin was written with Composer 2.5 as I don't work with TypeScript, but nobody had made this plugin yet. It works, which is all that I care about.
