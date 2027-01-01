@@ -3,6 +3,9 @@ local json = require("json")
 local logger = require("logger")
 local millennium = require("millennium")
 
+---@ffi
+---@param appId integer
+---@return string
 function FetchPlayerCount(appId)
     if type(appId) ~= "number" then
         return json.encode({ error = "invalid appId type" })
@@ -17,7 +20,6 @@ function FetchPlayerCount(appId)
 
     local res, err = http.get(url)
     if not res then
-        logger:error("FetchPlayerCount request failed: " .. tostring(err))
         return json.encode({ error = tostring(err) })
     end
 

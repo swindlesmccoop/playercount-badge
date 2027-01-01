@@ -1,4 +1,4 @@
-import { findClassModule } from '@steambrew/client';
+import { findClassModule } from 'millennium';
 import type { PlayerCount } from '../services/playerCountApi';
 import {
   BADGE_ID,
