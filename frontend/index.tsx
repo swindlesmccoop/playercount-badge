@@ -1,4 +1,4 @@
-import { definePlugin, Field, Toggle } from '@steambrew/client';
+import { definePlugin, Field, Toggle } from 'millennium';
 import { STORAGE_KEY_SHOW } from './constants';
 import { UIMode } from './injection/detector';
 import { disconnectObserver, setupObserver } from './injection/observer';

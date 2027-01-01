@@ -2,16 +2,16 @@
   "name": "playercount-badge",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "build": "millennium-ttc --build dev",
+    "prebuild": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\"",
+    "build": "starlight pack --release -o dist",
+    "prepare": "starlight lsp",
     "build:docker": "docker compose run --rm build"
   },
-  "dependencies": {
-    "@steambrew/client": "^5.5.3"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@steambrew/ttc": "^2.7.3",
-    "typescript": "^5.4.5"
+    "typescript": "^5.4.5",
+    "@types/react": "19.3.0",
+    "@steambrew/starlight": "1.1.7"
   }
 }

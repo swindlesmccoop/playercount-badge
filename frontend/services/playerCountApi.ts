@@ -1,7 +1,4 @@
-import { callable } from '@steambrew/client';
 import { formatPlayerCount } from '../constants';
-
-const fetchFn = callable<[{ appId: number }], string>('FetchPlayerCount');
 
 export interface PlayerCount {
   count: number;
@@ -36,8 +33,9 @@ export async function fetchPlayerCount(
   }
 
   try {
-    const json = await fetchFn({ appId });
-    const data = JSON.parse(json);
+    const json: any = await backend.FetchPlayerCount(appId);
+    // Millennium decodes a JSON string returned by Lua before it reaches the frontend.
+    const data = typeof json === 'string' ? JSON.parse(json) : json;
     const result = data?.response;
 
     if (!result || result.result !== 1 || typeof result.player_count !== 'number') {

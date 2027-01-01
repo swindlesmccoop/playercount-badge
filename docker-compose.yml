@@ -5,8 +5,7 @@ services:
     volumes:
       - .:/workspace
       - node_modules:/workspace/node_modules
-      - pnpm-store:/workspace/.pnpm-store
-    command: sh -c "pnpm install && pnpm run build"
+    command: sh -c "npm ci && npm run build"
 
   shell:
     build: .
@@ -14,11 +13,9 @@ services:
     volumes:
       - .:/workspace
       - node_modules:/workspace/node_modules
-      - pnpm-store:/workspace/.pnpm-store
     stdin_open: true
     tty: true
     command: sh
 
 volumes:
   node_modules:
-  pnpm-store:

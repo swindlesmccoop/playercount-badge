@@ -13,4 +13,4 @@ docker run --rm \
   alpine:3.20 \
   chown -R "${DOCKER_UID}:${DOCKER_GID}" \
     /workspace/.millennium \
-    /workspace/pnpm-lock.yaml
+    /workspace/dist

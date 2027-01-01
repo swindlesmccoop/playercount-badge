@@ -1,0 +1,13 @@
+[plugin]
+id = "playercount-badge"
+name = "Player Count"
+version = "1.0.0"
+author = "swindlesmccoop"
+description = "Show live Steam player counts on game library pages in desktop mode."
+
+[backend]
+entry = "backend/main.lua"
+sources = ["backend/**/*.lua"]
+
+[frontend]
+entry = "frontend/index.tsx"
